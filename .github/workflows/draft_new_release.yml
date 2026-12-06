@@ -19,7 +19,7 @@ jobs:
       KEYCHAIN_FILE: "apple-developer.keychain-db"
     steps:
       - uses: actions/checkout@v5
-      - uses: swift-actions/setup-swift@v2
+      - uses: swift-actions/setup-swift@7ca6abe6b3b0e8b5421b88be48feee39cbf52c6a # v2.4.0
         with:
           swift-version: 5.10.1
       - name: Install Apple Developer ID Certificates
@@ -86,7 +86,7 @@ jobs:
           xcrun notarytool submit "${{ env.PACKAGE_FILENAME }}" --apple-id "$APPLE_DEVELOPER_APPLE_ID" --password "$APPLE_DEVELOPER_APPLE_ID_PASSWORD" --team-id "$APPLE_DEVELOPER_TEAM_ID" --wait
           xcrun stapler staple "${{ env.PACKAGE_FILENAME }}"
       - name: Draft New Release
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
         with:
           name: ${{ env.APP_VERSION }}
           tag_name: v${{ env.APP_VERSION }}
